@@ -6,7 +6,7 @@ class ProductsController {
     async getAll(req, res, next) {
         try {
             const allProducts = await productsService.getAll()
-            res.status(200).json({ "Status": "Success", "Message": allProducts })
+            res.status(200).json({ "Status": "success", "payload": allProducts })
         } catch (error) {
             next(error)
         }
