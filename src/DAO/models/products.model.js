@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { products_status } from "../../constants/products.constants.js";
+import { products_status } from "../../utils/products.constants.js";
 
 const productsSchema = new mongoose.Schema({
     name: {
