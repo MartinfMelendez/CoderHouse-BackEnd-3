@@ -11,6 +11,6 @@ for (let variable of variablesRequeridas) {
 
 export default {
     PORT: process.env.PORT,
-    MONGO_URL: process.env.MONGO_URI,
+    MONGO_URI: process.env.MONGO_URI,
     NODE_ENV: process.env.NODE_ENV
 }
