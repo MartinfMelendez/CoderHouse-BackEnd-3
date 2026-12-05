@@ -13,6 +13,11 @@ class UsersRepository {
     async getByEmail(email) {
         return usersMongo.getByEmail(email)
     }
+
+    async updateByEmail(email, user) {
+        return usersMongo.updateByEmail(email, user)
+    }
+
     async deleteByEmail(email) {
         return usersMongo.deleteByEmail(email)
     }

@@ -15,6 +15,10 @@ class UsersMongo {
         return this.model.findOne({ email })
     }
 
+    async updateByEmail(email, user) {
+        return this.model.updateOne({ email }, user)
+    }
+
     async deleteByEmail(email) {
         return this.model.deleteOne({ email })
     }

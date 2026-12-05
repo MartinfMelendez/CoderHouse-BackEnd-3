@@ -20,6 +20,15 @@ class UsersController {
         }
     }
 
+    async updateByEmail(req, res, next) {
+        try {
+            const updatedUser = await userService.updateByEmail(req.params.email, req.body);
+            res.status(200).json({ success: true, data: updatedUser });
+        } catch (error) {
+            next(error);
+        }
+    }
+
     async getByEmail(req, res, next) {
         try {
             const user = await userService.getByEmail(req.params.email);

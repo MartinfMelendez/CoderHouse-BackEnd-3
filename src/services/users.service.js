@@ -1,6 +1,6 @@
 import usersRepository from "../repositories/users.repository.js";
 import APIError from "../utils/ErrorAPI.js";
-import { userSchema } from "../utils/user.create.js";
+import { userSchema, userUpdateSchema } from "../utils/user.create.js";
 import { hashPassword } from "../utils/hashPassword.js";
 
 class UsersService {
@@ -44,6 +44,20 @@ class UsersService {
         }
 
         return { "name": existingUser.first_name, "last_name": existingUser.last_name, "email": existingUser.email };
+    }
+
+    async updateByEmail(email, user) {
+        const existingUser = await usersRepository.getByEmail(email);
+        if (!existingUser) {
+            throw new APIError("Usuario no encontrado", `No se encontró un usuario con el correo electrónico: ${email}`, 404);
+        }
+
+        const parsedUser = userUpdateSchema.safeParse(user);
+        if (!parsedUser.success) {
+            throw new APIError("Datos del usuario inválidos", parsedUser.error.issues.map(issue => issue.message).join(', '), 400);
+        }
+
+        return usersRepository.updateByEmail(email, { "first_name": parsedUser.data.first_name, "last_name": parsedUser.data.last_name, "email": parsedUser.data.email });
     }
 
     async deleteByEmail(email) {
