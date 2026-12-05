@@ -11,8 +11,16 @@ class ProductsRepository {
         return productsMongo.getAll();
     }
 
+    async getById(id) {
+        return productsMongo.getById(id);
+    }
+
     async getByName(name) {
         return productsMongo.getByName(name);
+    }
+
+    async deleteById(id) {
+        return productsMongo.deleteById(id);
     }
 }
 

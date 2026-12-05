@@ -25,7 +25,23 @@ class ProductsService {
     }
 
     async getById(id) {
-        return productsRepository.getById(id)
+        const product = await productsRepository.getById(id);
+        if (!product) {
+            throw new APIError("Producto no encontrado", 404);
+        }
+        return product;
+    }
+
+    async getByName(name) {
+        return productsRepository.getByName(name);
+    }
+
+    async deleteById(id) {
+        const product = await productsRepository.getById(id);
+        if (!product) {
+            throw new APIError("Producto no encontrado", 404);
+        }
+        return productsRepository.deleteById(id);
     }
 }
 

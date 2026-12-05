@@ -33,6 +33,16 @@ class ProductsController {
             next(error)
         }
     }
+
+    async deleteById(req, res, next) {
+        try {
+            const { id } = req.params
+            await productsService.deleteById(id)
+            res.status(200).json({ "Status": "success", "message": `Producto con id ${id} eliminado` })
+        } catch (error) {
+            next(error)
+        }
+    }
 }
 
 export default ProductsController
