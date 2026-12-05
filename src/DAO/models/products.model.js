@@ -17,7 +17,7 @@ const productsSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ["AVAILABLE", "OUT_OF_STOCK", "DISCONTINUED"],
+        enum: [products_status.AVAILABLE, products_status.OUT_OF_STOCK, products_status.DISCONTINUED],
         default: products_status.AVAILABLE
     }
 })

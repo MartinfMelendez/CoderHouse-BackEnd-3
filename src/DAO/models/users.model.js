@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose'
+import { USER_ROLES } from '../../utils/users.constants.js'
 
 const userSchema = new Schema({
     first_name: { type: String, required: true },
