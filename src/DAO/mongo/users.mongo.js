@@ -4,8 +4,15 @@ class UsersMongo {
     constructor() {
         this.model = usersModel
     }
-    getAll = async () => {
-        return await this.model.find()
+    async create(user) {
+        return this.model.create(user)
+    }
+    async getAll() {
+        return this.model.find()
+    }
+
+    async getByEmail(email) {
+        return this.model.findOne({ email })
     }
 }
 

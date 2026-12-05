@@ -1,8 +1,17 @@
 import usersMongo from '../DAO/mongo/users.mongo.js'
 
 class UsersRepository {
+
+    async create(user) {
+        return usersMongo.create(user)
+    }
+
     async getAll() {
         return usersMongo.getAll()
+    }
+
+    async getByEmail(email) {
+        return usersMongo.getByEmail(email)
     }
 }
 

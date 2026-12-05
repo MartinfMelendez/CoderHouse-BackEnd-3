@@ -1,12 +1,32 @@
 import userService from "../services/users.service.js";
-
 class UsersController {
-    getAll = async (req, res) => {
+
+    async create(req, res, next) {
+        try {
+            const user = await userService.create(req.body);
+            res.status(201).json({ success: true, data: user });
+        }
+        catch (error) {
+            next(error);
+        }
+    }
+
+    async getAll(req, res, next) {
         try {
             const users = await userService.getAll()
             res.status(200).json({ success: true, data: users })
         } catch (error) {
-            res.status(500).json({ success: false, error: 'Error al obtener los usuarios' })
+            next(error)
+        }
+    }
+
+    async getByEmail(req, res, next) {
+        try {
+            const user = await userService.getByEmail(req.params.email);
+
+            res.status(200).json({ success: true, data: user });
+        } catch (error) {
+            next(error);
         }
     }
 }
