@@ -5,6 +5,10 @@ class ProductsMongo {
         this.model = productsModel
     }
 
+    async create(product) {
+        return await this.model.create(product)
+    }
+
     async getAll() {
         return await this.model.find()
     }
