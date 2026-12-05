@@ -6,6 +6,10 @@ class ProductsService {
     async getAll() {
         return productsRepository.getAll()
     }
+
+    async getById(id) {
+        return productsRepository.getById(id)
+    }
 }
 
 

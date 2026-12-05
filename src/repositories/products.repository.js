@@ -7,6 +7,9 @@ class ProductsRepository {
         return productsMongo.getAll();
     }
 
+    async getById(id) {
+        return productsMongo.getById(id);
+    }
 }
 
 

@@ -11,6 +11,16 @@ class ProductsController {
             next(error)
         }
     }
+
+    async getById(req, res, next) {
+        try {
+            const { id } = req.params
+            const product = await productsService.getById(id)
+            res.status(200).json({ "Status": "success", "payload": product })
+        } catch (error) {
+            next(error)
+        }
+    }
 }
 
 export default ProductsController
