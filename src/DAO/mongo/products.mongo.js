@@ -13,8 +13,8 @@ class ProductsMongo {
         return await this.model.find()
     }
 
-    async getById(id) {
-        return await this.model.findById(id)
+    async getByName(name) {
+        return await this.model.findOne({ name: name })
     }
 }
 
