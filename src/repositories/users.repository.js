@@ -13,6 +13,9 @@ class UsersRepository {
     async getByEmail(email) {
         return usersMongo.getByEmail(email)
     }
+    async deleteByEmail(email) {
+        return usersMongo.deleteByEmail(email)
+    }
 }
 
 const usersRepository = new UsersRepository()

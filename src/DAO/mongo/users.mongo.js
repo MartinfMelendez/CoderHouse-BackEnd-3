@@ -14,6 +14,10 @@ class UsersMongo {
     async getByEmail(email) {
         return this.model.findOne({ email })
     }
+
+    async deleteByEmail(email) {
+        return this.model.deleteOne({ email })
+    }
 }
 
 const usersMongo = new UsersMongo()

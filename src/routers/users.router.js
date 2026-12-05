@@ -7,6 +7,7 @@ const userRouter = Router()
 userRouter.get('/', usersController.getAll)
 userRouter.get('/:email', usersController.getByEmail)
 userRouter.post('/create', usersController.create)
+userRouter.delete('/:email', usersController.deleteByEmail)
 
 
 export default userRouter

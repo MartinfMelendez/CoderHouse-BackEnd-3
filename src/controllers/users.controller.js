@@ -29,6 +29,14 @@ class UsersController {
             next(error);
         }
     }
+    async deleteByEmail(req, res, next) {
+        try {
+            const result = await userService.deleteByEmail(req.params.email);
+            res.status(200).json({ success: true, data: result });
+        } catch (error) {
+            next(error);
+        }
+    }
 }
 
 const usersController = new UsersController()
