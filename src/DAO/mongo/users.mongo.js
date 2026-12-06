@@ -16,7 +16,17 @@ class UsersMongo {
     }
 
     async updateByEmail(email, user) {
-        return this.model.updateOne({ email }, user)
+        return this.model.findOneAndUpdate(
+            { email },
+            { $set: user },
+            {
+                new: true,
+                projection: {
+                    password: 0,
+                    role: 0
+                }
+            }
+        );
     }
 
     async deleteByEmail(email) {

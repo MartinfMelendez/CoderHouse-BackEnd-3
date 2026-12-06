@@ -17,7 +17,7 @@ class UsersService {
         const existingUser = await usersRepository.getByEmail(parsedUser.data.email);
 
         if (existingUser) {
-            throw new APIError("Usuario ya existe", `Ya existe un usuario con el correo electrónico: ${parsedUser.data.email}`, 400);
+            throw new APIError(`Ya existe un usuario con el correo electrónico: ${parsedUser.data.email}`, 409);
         }
 
         const hashedPassword = await hashPassword(parsedUser.data.password);
@@ -39,8 +39,9 @@ class UsersService {
     async getByEmail(email) {
 
         const existingUser = await usersRepository.getByEmail(email);
+
         if (!existingUser) {
-            throw new APIError("Usuario no encontrado", `No se encontró un usuario con el correo electrónico: ${email}`, 404);
+            throw new APIError(`No se encontró un usuario con el correo electrónico: ${email}`, 404);
         }
 
         return { "name": existingUser.first_name, "last_name": existingUser.last_name, "email": existingUser.email };
@@ -49,7 +50,7 @@ class UsersService {
     async updateByEmail(email, user) {
         const existingUser = await usersRepository.getByEmail(email);
         if (!existingUser) {
-            throw new APIError("Usuario no encontrado", `No se encontró un usuario con el correo electrónico: ${email}`, 404);
+            throw new APIError(`No se encontró un usuario con el correo electrónico: ${email}`, 404);
         }
 
         const parsedUser = userUpdateSchema.safeParse(user);
@@ -57,13 +58,13 @@ class UsersService {
             throw new APIError("Datos del usuario inválidos", parsedUser.error.issues.map(issue => issue.message).join(', '), 400);
         }
 
-        return usersRepository.updateByEmail(email, { "first_name": parsedUser.data.first_name, "last_name": parsedUser.data.last_name, "email": parsedUser.data.email });
+        return usersRepository.updateByEmail(existingUser.email, { "first_name": parsedUser.data.first_name, "last_name": parsedUser.data.last_name, "email": parsedUser.data.email });
     }
 
     async deleteByEmail(email) {
         const existingUser = await usersRepository.getByEmail(email);
         if (!existingUser) {
-            throw new APIError("Usuario no encontrado", `No se encontró un usuario con el correo electrónico: ${email}`, 404);
+            throw new APIError(`No se encontró un usuario con el correo electrónico: ${email}`, 404);
         }
         return usersRepository.deleteByEmail(email);
     }
