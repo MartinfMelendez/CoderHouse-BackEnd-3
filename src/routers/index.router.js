@@ -8,5 +8,6 @@ const users = usersRouter
 
 router.use('/products', products)
 router.use('/users', users)
+router.use('/mocking', '')
 
 export default router
