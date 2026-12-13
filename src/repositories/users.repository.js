@@ -6,6 +6,10 @@ class UsersRepository {
         return usersMongo.create(user)
     }
 
+    async createMany(users) {
+        return usersMongo.createMany(users)
+    }
+
     async getAll() {
         return usersMongo.getAll()
     }

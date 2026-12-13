@@ -7,6 +7,11 @@ class UsersMongo {
     async create(user) {
         return this.model.create(user)
     }
+
+    async createMany(users) {
+        return this.model.insertMany(users)
+    }
+
     async getAll() {
         return this.model.find()
     }

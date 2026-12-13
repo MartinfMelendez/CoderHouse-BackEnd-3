@@ -28,6 +28,13 @@ class UsersService {
         return { "name": userCreate.first_name, "last_name": userCreate.last_name, "email": userCreate.email };
     }
 
+    async createMany(users) {
+        const parsedUsers = users.map(user => userSchema.safeParse(user));
+        const validUsers = parsedUsers.filter(result => result.success).map(result => result.data);
+        return usersRepository.createMany(validUsers);
+    }
+
+
     async getAll() {
         const users = await usersRepository.getAll();
         return users.map(user => {
