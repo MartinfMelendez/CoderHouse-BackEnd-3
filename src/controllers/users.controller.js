@@ -1,3 +1,4 @@
+import { success } from "zod";
 import userService from "../services/users.service.js";
 class UsersController {
 
@@ -14,6 +15,17 @@ class UsersController {
     async getAll(req, res, next) {
         try {
             const users = await userService.getAll()
+            res.status(200).json({ success: true, data: users })
+        } catch (error) {
+            next(error)
+        }
+    }
+
+    async pagination(req, res, next) {
+        try {
+            const page = Number(req.query.page) || 1
+            const limit = Number(req.query.limit) || 10
+            const users = await userService.paginate(page, limit)
             res.status(200).json({ success: true, data: users })
         } catch (error) {
             next(error)

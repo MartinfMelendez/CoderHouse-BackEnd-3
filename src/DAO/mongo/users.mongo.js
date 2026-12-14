@@ -12,6 +12,10 @@ class UsersMongo {
         return this.model.insertMany(users)
     }
 
+    async paginate(filters = {}, options = {}) {
+        return await this.model.paginate(filters, options)
+    }
+
     async getAll() {
         return this.model.find()
     }

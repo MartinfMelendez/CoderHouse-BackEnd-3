@@ -8,8 +8,6 @@ class UsersService {
     async create(user) {
         const parsedUser = userSchema.safeParse(user);
 
-        console.log(parsedUser.success);
-
         if (!parsedUser.success) {
             throw new APIError("Datos del usuario inválidos", parsedUser.error.issues.map(issue => issue.message).join(', '), 400);
         }
@@ -41,6 +39,19 @@ class UsersService {
             const { password, role, ...userData } = user.toObject();
             return userData;
         });
+    }
+
+    async paginate(page, limit) {
+        const options = {
+            page,
+            limit,
+            select: '-password',
+            lean: true
+        }
+
+        const result = await usersRepository.paginate({}, options)
+
+        return result
     }
 
     async getByEmail(email) {

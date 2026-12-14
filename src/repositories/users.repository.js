@@ -18,6 +18,11 @@ class UsersRepository {
         return usersMongo.getByEmail(email)
     }
 
+    async paginate(filter = {}, options = {}) {
+
+        return await usersMongo.paginate(filter, options)
+    }
+
     async updateByEmail(email, user) {
         return usersMongo.updateByEmail(email, user)
     }
