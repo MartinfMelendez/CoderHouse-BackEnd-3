@@ -1,5 +1,5 @@
 import z from "zod";
-import { USER_ROLES } from "../utils/users.constants.js";
+import { USER_ROLES } from "../utils/constants.js";
 
 export const userSchema = z.object({
     first_name: z.string().min(3, { message: "El nombre es requerido" }),

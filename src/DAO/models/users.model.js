@@ -1,5 +1,5 @@
 import { Schema, model } from 'mongoose'
-import { USER_ROLES } from '../../utils/users.constants.js'
+import { USER_ROLES } from '../../utils/constants.js'
 import mongoosePaginate from 'mongoose-paginate-v2'
 
 const userSchema = new Schema({

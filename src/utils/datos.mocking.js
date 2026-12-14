@@ -1,6 +1,5 @@
 import { faker } from '@faker-js/faker'
-import { products_status } from '../utils/products.constants.js'
-import { USER_ROLES } from '../utils/users.constants.js'
+import { USER_ROLES, products_status } from '../utils/constants.js'
 
 export const generarUsuarioPrueba = () => {
 
